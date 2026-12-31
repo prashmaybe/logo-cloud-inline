@@ -1,0 +1,121 @@
+/* Boodoo Logo Cloud Inline — Minimal custom CSS.
+ * Layout, spacing, and typography use native Boodoo classes.
+ */
+
+.boodoo-logo-inline {
+  background: radial-gradient(ellipse 70% 45% at 50% 105%, rgba(99, 102, 241, 0.2) 0%, transparent 70%), #04040c;
+  color: #f9fafb;
+}
+
+.boodoo-logo-inline__viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, #000000 12%, #000000 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 12%, #000000 88%, transparent 100%);
+}
+
+.boodoo-logo-inline__track {
+  display: flex;
+  width: max-content;
+  animation: boodoo-marquee-left 40s linear infinite;
+}
+
+.boodoo-logo-inline__track--reverse {
+  animation-name: boodoo-marquee-right;
+  animation-duration: 44s;
+}
+
+.boodoo-logo-inline__viewport:hover .boodoo-logo-inline__track {
+  animation-play-state: paused;
+}
+
+.boodoo-logo-inline__item {
+  color: #ffffff;
+  opacity: 0.75;
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 0.65rem 1.25rem;
+  margin: 1.5rem 1.5rem 1.5rem 0;
+  border-radius: 0.75rem;
+  transition: opacity 150ms ease, color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.boodoo-logo-inline__item:hover {
+  opacity: 1;
+  background-color: #ffffff;
+  color: #04040c;
+  transform: translateY(-1px);
+}
+
+.boodoo-logo-inline__item:has(.hi-google):hover {
+  color: #4285f4;
+}
+
+.boodoo-logo-inline__item:has(.hi-apple):hover {
+  color: #000000;
+}
+
+.boodoo-logo-inline__item:has(.hi-github):hover {
+  color: #24292f;
+}
+
+.boodoo-logo-inline__item:has(.hi-stripe):hover {
+  color: #635bff;
+}
+
+.boodoo-logo-inline__item:has(.hi-paypal):hover {
+  color: #003087;
+}
+
+.boodoo-logo-inline__item:has(.hi-linkedin):hover {
+  color: #0a66c2;
+}
+
+.boodoo-logo-inline__item:has(.hi-facebook):hover {
+  color: #1877f2;
+}
+
+.boodoo-logo-inline__item:has(.hi-instagram):hover {
+  color: #e4405f;
+}
+
+.boodoo-logo-inline__item:has(.hi-youtube):hover {
+  color: #ff0000;
+}
+
+.boodoo-logo-inline__item:has(.hi-twitter-x):hover {
+  color: #000000;
+}
+
+.boodoo-logo-inline__item:has(.hi-whatsapp):hover {
+  color: #25d366;
+}
+
+.boodoo-logo-inline__item:has(.hi-telegram):hover {
+  color: #29a9eb;
+}
+
+@keyframes boodoo-marquee-left {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes boodoo-marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boodoo-logo-inline__track {
+    animation: none;
+  }
+}
